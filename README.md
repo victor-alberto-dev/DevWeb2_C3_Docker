@@ -2,7 +2,10 @@
 
 **API REST de produtos containerizada com Node.js, Prisma e SQLite**
 
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 
 ---
 
@@ -21,10 +24,15 @@ DevWeb2_C3_Docker/
 │   │   └── schema.prisma   # Model do banco de dados
 │   ├── Dockerfile          # Receita para construir a imagem
 │   └── package.json
-├── data/                   # Banco SQLite persistido fora do container
+├── data/                   # Banco SQLite persistido fora do container (NÃO vem no clone — criada automaticamente pelo Docker na primeira execução)
 ├── api.sh                  # Script interativo para testar a API
+├── .gitignore               # Ignora node_modules/ e data/
 └── docker-compose.yml      # Orquestração dos containers
 ```
+
+> **Nota:** as pastas `backend/node_modules/` e `data/` não são versionadas
+> (estão no `.gitignore`). `node_modules` é reinstalado pelo próprio Dockerfile
+> durante o build, e `data/` é criada automaticamente quando o container sobe.
 
 ## 🐋 Como o Docker está configurado
 
@@ -67,6 +75,10 @@ services:
 ## 🚀 Como rodar
 
 ```bash
+# Clonar o repositório
+git clone https://github.com/victor-alberto-dev/DevWeb2_C3_Docker.git
+cd DevWeb2_C3_Docker
+
 # Instalar dependências (necessário para gerar o package-lock.json)
 cd backend && npm install && cd ..
 
@@ -104,6 +116,13 @@ bash api.sh
 0) Sair
 =========================
 ```
+
+## ☁️ Demonstração em VM Azure
+
+Este projeto também foi testado em uma VM Ubuntu 24.04 (Standard B2s) no Azure,
+com Docker instalado via `get.docker.com` e a porta 3000 liberada no NSG.
+Após o `git clone` na VM, bastou rodar `docker compose up --build` (sem hífen,
+plugin novo do Docker) e a API ficou acessível externamente pelo IP público.
 
 ## 🔧 Comandos úteis
 
